@@ -1,0 +1,236 @@
+{
+  "custom": {},
+  "params": {},
+  "props": {
+    "defaultSize": {
+      "height": 480,
+      "width": 640
+    }
+  },
+  "root": {
+    "children": [
+      {
+        "meta": {
+          "name": "Label_0"
+        },
+        "position": {
+          "height": 32,
+          "width": 640,
+          "y": 16
+        },
+        "props": {
+          "text": "Filler - Simulation Settings",
+          "textStyle": {
+            "alignSelf": "center",
+            "fontSize": 24
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Label_34"
+        },
+        "position": {
+          "height": 24,
+          "width": 400,
+          "x": 16,
+          "y": 56
+        },
+        "props": {
+          "text": "Add empty bottles at the infeed: (max: 50)",
+          "textStyle": {
+            "alignSelf": "auto",
+            "fontSize": 16
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "events": {
+          "component": {
+            "onActionPerformed": {
+              "config": {
+                "script": "\ttagPath \u003d \"[default]_Joltek_RA_5069PLC002_/Controller:Global/HMI_INT/HMI_INT_5_\"\n\n\tenteredValue \u003d self.props.value\n\tif enteredValue is None:\n\t\treturn\n\n\tsystem.tag.writeBlocking([tagPath], [int(enteredValue)])"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "NumericEntryField"
+        },
+        "position": {
+          "height": 32,
+          "width": 150,
+          "x": 16,
+          "y": 92
+        },
+        "props": {
+          "clearOnCommit": true,
+          "commitOnBlur": false,
+          "commitOnEnter": true,
+          "defaultValue": 0,
+          "inputBounds": {
+            "maximum": 50,
+            "minimum": 0
+          },
+          "value": 0
+        },
+        "type": "ia.input.numeric-entry-field"
+      },
+      {
+        "custom": {
+          "current_tag_value": 0
+        },
+        "events": {
+          "dom": {
+            "onPointerCancel": {
+              "config": {
+                "script": "\ttagPath \u003d \"[default]_Joltek_RA_5069PLC002_/Controller:Global/HMI_INT/HMI_INT_50_\"\n\n\tcurrent \u003d system.tag.readBlocking([tagPath])[0].value\n\tif current is None:\n\t\tcurrent \u003d 0\n\n\tnewValue \u003d int(current) \u0026 ~(1 \u003c\u003c 1)\n\n\tsystem.tag.writeBlocking([tagPath], [newValue])"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onPointerDown": {
+              "config": {
+                "script": "\ttagPath \u003d \"[default]_Joltek_RA_5069PLC002_/Controller:Global/HMI_INT/HMI_INT_50_\"\n\n\tcurrent \u003d system.tag.readBlocking([tagPath])[0].value\n\tif current is None:\n\t\tcurrent \u003d 0\n\n    # Set bit 13\n\tnewValue \u003d int(current) | (1 \u003c\u003c 1)\n\n\tsystem.tag.writeBlocking([tagPath], [newValue])"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onPointerLeave": {
+              "config": {
+                "script": "\ttagPath \u003d \"[default]_Joltek_RA_5069PLC002_/Controller:Global/HMI_INT/HMI_INT_50_\"\n\n\tcurrent \u003d system.tag.readBlocking([tagPath])[0].value\n\tif current is None:\n\t\tcurrent \u003d 0\n\n\tnewValue \u003d int(current) \u0026 ~(1 \u003c\u003c 1)\n\n\tsystem.tag.writeBlocking([tagPath], [newValue])"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onPointerOut": {
+              "config": {
+                "script": "\ttagPath \u003d \"[default]_Joltek_RA_5069PLC002_/Controller:Global/HMI_INT/HMI_INT_50_\"\n\n\tcurrent \u003d system.tag.readBlocking([tagPath])[0].value\n\tif current is None:\n\t\tcurrent \u003d 0\n\n\tnewValue \u003d int(current) \u0026 ~(1 \u003c\u003c 1)\n\n\tsystem.tag.writeBlocking([tagPath], [newValue])"
+              },
+              "scope": "G",
+              "type": "script"
+            },
+            "onPointerUp": {
+              "config": {
+                "script": "\ttagPath \u003d \"[default]_Joltek_RA_5069PLC002_/Controller:Global/HMI_INT/HMI_INT_50_\"\n\n\tcurrent \u003d system.tag.readBlocking([tagPath])[0].value\n\tif current is None:\n\t\tcurrent \u003d 0\n\n\tnewValue \u003d int(current) \u0026 ~(1 \u003c\u003c 1)\n\n\tsystem.tag.writeBlocking([tagPath], [newValue])"
+              },
+              "scope": "G",
+              "type": "script"
+            }
+          }
+        },
+        "meta": {
+          "name": "Button",
+          "tooltip": {
+            "style": {
+              "color": "#ffa500"
+            }
+          }
+        },
+        "position": {
+          "height": 32,
+          "width": 160,
+          "x": 190,
+          "y": 92
+        },
+        "propConfig": {
+          "props.enabled": {
+            "binding": {
+              "config": {
+                "expression": "if(getBit({[default]_Joltek_RA_5069PLC002_/Controller:Global/HMI_INT/HMI_INT_4_.value},3),1,0)"
+              },
+              "transforms": [
+                {
+                  "fallback": null,
+                  "inputType": "scalar",
+                  "mappings": [
+                    {
+                      "input": 0,
+                      "output": false
+                    },
+                    {
+                      "input": 1,
+                      "output": true
+                    }
+                  ],
+                  "outputType": "scalar",
+                  "type": "map"
+                }
+              ],
+              "type": "expr"
+            }
+          },
+          "props.style.backgroundColor": {
+            "binding": {
+              "config": {
+                "expression": "if(\r\n  getBit({[default]_Joltek_RA_5069PLC002_/Controller:Global/HMI_INT/HMI_INT_4_.value}, 3),\r\n  \"#2ecc71\",\r\n  \"#7f8c8d\"\r\n)"
+              },
+              "type": "expr"
+            }
+          }
+        },
+        "props": {
+          "text": "Confirm"
+        },
+        "type": "ia.input.button"
+      },
+      {
+        "meta": {
+          "name": "Label_35"
+        },
+        "position": {
+          "height": 32,
+          "width": 120,
+          "x": 374,
+          "y": 92
+        },
+        "props": {
+          "text": "Current Count:",
+          "textStyle": {
+            "alignSelf": "auto",
+            "fontSize": 16
+          }
+        },
+        "type": "ia.display.label"
+      },
+      {
+        "meta": {
+          "name": "Label_36"
+        },
+        "position": {
+          "height": 32,
+          "width": 120,
+          "x": 494,
+          "y": 92
+        },
+        "propConfig": {
+          "props.text": {
+            "binding": {
+              "config": {
+                "fallbackDelay": 2.5,
+                "mode": "direct",
+                "tagPath": "[default]_Joltek_RA_5069PLC002_/Controller:Global/HMI_INT/HMI_INT_1_.value"
+              },
+              "type": "tag"
+            }
+          }
+        },
+        "props": {
+          "textStyle": {
+            "alignSelf": "flex-start",
+            "fontSize": 16
+          }
+        },
+        "type": "ia.display.label"
+      }
+    ],
+    "meta": {
+      "name": "root"
+    },
+    "type": "ia.container.coord"
+  }
+}
